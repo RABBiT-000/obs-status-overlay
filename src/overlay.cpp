@@ -1,3 +1,9 @@
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX // windows.h must not define min/max macros (they break std::max)
+#endif
+#endif
+
 #include "overlay.hpp"
 
 #include <QDateTime>
@@ -14,6 +20,10 @@
 #include <shellapi.h>
 #ifndef WDA_EXCLUDEFROMCAPTURE
 #define WDA_EXCLUDEFROMCAPTURE 0x00000011
+#endif
+#ifdef _MSC_VER
+#pragma comment(lib, "shell32.lib")
+#pragma comment(lib, "user32.lib")
 #endif
 #endif
 
