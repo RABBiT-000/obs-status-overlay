@@ -21,15 +21,26 @@ $text = $text -replace 'src/plugin-main\.c', 'src/plugin-main.cpp src/overlay.cp
 [IO.File]::WriteAllText($cm, $text, $utf8)
 
 $bs = Join-Path $tpl 'buildspec.json'
-$json = [IO.File]::ReadAllText($bs) -replace '"name":\s*"plugin-template"', '"name": "obs-status-overlay"'
+$json = [IO.File]::ReadAllText($bs)
+# Rename the plugin: replace the first top-level "name" value (whatever the template currently calls it).
+$json = ([regex]'"name"\s*:\s*"[^"]*"').Replace($json, '"name": "obs-status-overlay"', 1)
+if ($json -notmatch '"name":\s*"obs-status-overlay"') { throw 'Could not rename plugin in buildspec.json' }
 [IO.File]::WriteAllText($bs, $json, $utf8)
 
 Push-Location $tpl
 try {
-    cmake --preset windows-x64 -DENABLE_FRONTEND_API=ON -DENABLE_QT=ON -DCMAKE_COMPILE_WARNING_AS_ERROR=OFF
+    cmake --preset windows-x64 -DENABLE_FRONTEND_API=ON -DENABLE_QT=ON -DCMAKE_COMPILE_WARNING_AS_ERROR=OFF 2>&1 | Tee-Object -FilePath (Join-Path $root 'configure-output.log')
     if ($LASTEXITCODE) { throw 'cmake configure failed' }
-    cmake --build --preset windows-x64 --config RelWithDebInfo
-    if ($LASTEXITCODE) { throw 'build failed' }
+    $log = Join-Path $root 'build-output.log'
+    cmake --build --preset windows-x64 --config RelWithDebInfo 2>&1 | Tee-Object -FilePath $log
+    if ($LASTEXITCODE) {
+        Write-Host ''
+        Write-Host '=================== BUILD ERRORS (copy this block) ==================='
+        Select-String -Path $log -Pattern 'error [A-Z]+[0-9]+|error:|fatal error|CMake Error|LNK[0-9]+' |
+            Select-Object -First 40 | ForEach-Object { Write-Host $_.Line.Trim() }
+        Write-Host '======================================================================'
+        throw 'build failed'
+    }
     $out = Join-Path $root 'dist\obs-status-overlay'
     if (Test-Path $out) { Remove-Item $out -Recurse -Force }
     cmake --install build_x64 --config RelWithDebInfo --prefix $out
