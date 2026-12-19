@@ -9,6 +9,8 @@
 
 #include "settings.hpp"
 
+class QScreen;
+
 enum class OverlayKind { Streaming = 0, Recording = 1, ReplayBuffer = 2, Mute = 3 };
 
 // A click-through, always-on-top, transparent window pinned to one corner of a display.
