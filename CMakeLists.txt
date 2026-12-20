@@ -14,13 +14,15 @@ add_library(${PROJECT_NAME} MODULE
   src/overlay.cpp
   src/overlay.hpp
   src/settings.cpp
-  src/settings.hpp)
+  src/settings.hpp
+  src/sound.cpp
+  src/sound.hpp)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
   OBS::libobs OBS::obs-frontend-api Qt6::Core Qt6::Widgets)
 
 if(WIN32)
-  target_link_libraries(${PROJECT_NAME} PRIVATE shell32 user32)
+  target_link_libraries(${PROJECT_NAME} PRIVATE shell32 user32 winmm)
 endif()
 
 set_target_properties(${PROJECT_NAME} PROPERTIES PREFIX "")
