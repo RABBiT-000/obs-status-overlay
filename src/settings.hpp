@@ -1,7 +1,10 @@
 #pragma once
 
 #include <QDialog>
+#include <QString>
 #include <functional>
+
+#include "sound.hpp"
 
 enum class Corner { TopLeft = 0, TopRight = 1, BottomLeft = 2, BottomRight = 3 };
 
@@ -13,6 +16,8 @@ struct OverlayConfig {
 	int toastSeconds = 3;       // how long an event notification stays visible
 	bool dotsOnDesktop = false; // also show the persistent status dots outside full screen
 	bool hideFromCapture = true; // exclude the overlay from OBS captures (Windows 10 2004+)
+	bool soundsEnabled = true;
+	QString sounds[kSoundEventCount]; // custom sound file per event, empty = silent
 
 	static OverlayConfig load();
 	void save() const;
@@ -22,6 +27,7 @@ class QRadioButton;
 class QComboBox;
 class QSpinBox;
 class QCheckBox;
+class QLineEdit;
 
 class SettingsDialog : public QDialog {
 public:
@@ -38,5 +44,7 @@ private:
 	QSpinBox *seconds_ = nullptr;
 	QCheckBox *dotsOnDesktop_ = nullptr;
 	QCheckBox *hideFromCapture_ = nullptr;
+	QCheckBox *soundsEnabled_ = nullptr;
+	QLineEdit *soundEdit_[kSoundEventCount]{};
 	std::function<void(const OverlayConfig &)> onApply_;
 };
