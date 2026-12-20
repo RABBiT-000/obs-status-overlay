@@ -12,6 +12,7 @@
 
 #include "overlay.hpp"
 #include "settings.hpp"
+#include "sound.hpp"
 
 OBS_DECLARE_MODULE()
 
@@ -39,12 +40,20 @@ template<typename F> static void post(F fn)
 	QMetaObject::invokeMethod(ov, fn, Qt::QueuedConnection);
 }
 
-static void postNotify(OverlayKind kind, const char *text, bool positive)
+// Must run on the UI thread (g_cfg is only touched there).
+static void playEventSound(SoundEvent e)
+{
+	if (g_cfg.soundsEnabled)
+		playSoundFile(g_cfg.sounds[(int)e]);
+}
+
+static void postEvent(OverlayKind kind, const char *text, bool positive, SoundEvent sound)
 {
 	QString s = QString::fromUtf8(text);
-	post([kind, s, positive]() {
+	post([kind, s, positive, sound]() {
 		if (g_overlay)
 			g_overlay->notify(kind, s, positive);
+		playEventSound(sound);
 	});
 }
 
@@ -82,6 +91,7 @@ static void onMute(void *, calldata_t *cd)
 	post([text, muted]() {
 		if (g_overlay)
 			g_overlay->notify(OverlayKind::Mute, text, !muted); // muted -> ring, unmuted -> filled dot
+		playEventSound(muted ? SoundEvent::Muted : SoundEvent::Unmuted);
 	});
 }
 
@@ -146,29 +156,33 @@ static void onFrontendEvent(enum obs_frontend_event event, void *)
 
 	case OBS_FRONTEND_EVENT_STREAMING_STARTED:
 		postActive(OverlayKind::Streaming, true);
-		postNotify(OverlayKind::Streaming, "Streaming started", true);
+		postEvent(OverlayKind::Streaming, "Streaming started", true, SoundEvent::StreamingStarted);
 		break;
 	case OBS_FRONTEND_EVENT_STREAMING_STOPPED:
 		postActive(OverlayKind::Streaming, false);
-		postNotify(OverlayKind::Streaming, "Streaming stopped", false);
+		postEvent(OverlayKind::Streaming, "Streaming stopped", false, SoundEvent::StreamingStopped);
 		break;
 
 	case OBS_FRONTEND_EVENT_RECORDING_STARTED:
 		postActive(OverlayKind::Recording, true);
-		postNotify(OverlayKind::Recording, "Recording started", true);
+		postEvent(OverlayKind::Recording, "Recording started", true, SoundEvent::RecordingStarted);
 		break;
 	case OBS_FRONTEND_EVENT_RECORDING_STOPPED:
 		postActive(OverlayKind::Recording, false);
-		postNotify(OverlayKind::Recording, "Recording stopped", false);
+		postEvent(OverlayKind::Recording, "Recording stopped", false, SoundEvent::RecordingStopped);
 		break;
 
 	case OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTED:
 		postActive(OverlayKind::ReplayBuffer, true);
-		postNotify(OverlayKind::ReplayBuffer, "Replay buffer started", true);
+		postEvent(OverlayKind::ReplayBuffer, "Replay buffer started", true, SoundEvent::ReplayStarted);
 		break;
 	case OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPED:
 		postActive(OverlayKind::ReplayBuffer, false);
-		postNotify(OverlayKind::ReplayBuffer, "Replay buffer stopped", false);
+		postEvent(OverlayKind::ReplayBuffer, "Replay buffer stopped", false, SoundEvent::ReplayStopped);
+		break;
+
+	case OBS_FRONTEND_EVENT_REPLAY_BUFFER_SAVED:
+		postEvent(OverlayKind::ReplaySaved, "Replay saved", true, SoundEvent::ReplaySaved);
 		break;
 
 	case OBS_FRONTEND_EVENT_EXIT:
