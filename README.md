@@ -1,6 +1,30 @@
-# OBS Status Overlay
+# OBS Status Overlay (windows only).
 
-Small always-on-top, click-through overlay that reports OBS state on your desktop and over full-screen apps.
++Present version consists of following notifications :
+- Stream Started/Stopped
+- Recording Started/Stopped
+- Reply Buffer Started/Stopped
+- Reply Buffer Saved
+- Microphone Muted/Unmuted
++Additionally you can customize sounds for all the above notifications separately.
+
+I'm New to this GitHub too please download this release from "releases tab" (source files and final plugin is mixed together)
+or u can download from "branches" from main repo, sorry in advance.
+
+How to install:
+- Download and extract from releases
+- Close OBS program if it is opened
+- Open "OBS Indicators Overlay V1"
+- Copy "obs-plugins" folder and paste it in "C:\Program Files\obs-studio" folder (replace if you installed any previous version) and u can find the plugin in Tools tab inside OBS studio Menu bar. (Ref. Screenshot 1)
+
+Extra Non-Important Notes:
+
+I've ditched telemetry bloated "Nvidia Instant Reply" and all that GeForce Experience crap long ago and moved to OBS but being used to convenience of Nvidia's in-game overlay and indications for soo long i miss that part for past couple of years but now with the help of Claude Code i have made this plugin.
+I've no experience in writing programs and very little UI designing skill, First version so Test it Use it and Give feedback.
+Also give additional not so complicated ideas to add to this and i want to keep this plugin simple/less bloated, Thankyou.
+
+Auto generated info:
+
 
 ## What it shows
 
