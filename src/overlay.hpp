@@ -11,7 +11,7 @@
 
 class QScreen;
 
-enum class OverlayKind { Streaming = 0, Recording = 1, ReplayBuffer = 2, Mute = 3 };
+enum class OverlayKind { Streaming = 0, Recording = 1, ReplayBuffer = 2, Mute = 3, ReplaySaved = 4 };
 
 // A click-through, always-on-top, transparent window pinned to one corner of a display.
 //  - Desktop:      stacked "pill" notifications (colored dot + text) that fade out after a few seconds.
