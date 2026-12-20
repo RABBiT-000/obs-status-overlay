@@ -35,6 +35,7 @@ static QColor colorFor(OverlayKind k)
 	case OverlayKind::Recording:
 		return QColor(0xE5, 0x37, 0x2E); // red   - recording started
 	case OverlayKind::ReplayBuffer:
+	case OverlayKind::ReplaySaved:
 		return QColor(0x2E, 0xC2, 0x7E); // green - replay buffer started
 	case OverlayKind::Mute:
 	default:
@@ -81,7 +82,7 @@ void OverlayWindow::setActive(OverlayKind kind, bool active)
 void OverlayWindow::notify(OverlayKind kind, const QString &text, bool positive)
 {
 	toasts_.push_back({kind, text, positive, nowMs() + (qint64)cfg_.toastSeconds * 1000});
-	while (toasts_.size() > 4)
+	while (toasts_.size() > 5)
 		toasts_.pop_front();
 	refresh();
 }
@@ -91,6 +92,7 @@ void OverlayWindow::runTest()
 	notify(OverlayKind::Streaming, "Streaming started", true);
 	notify(OverlayKind::Recording, "Recording started", true);
 	notify(OverlayKind::ReplayBuffer, "Replay buffer started", true);
+	notify(OverlayKind::ReplaySaved, "Replay saved", true);
 	notify(OverlayKind::Mute, "Microphone muted", false);
 }
 
@@ -199,9 +201,10 @@ void OverlayWindow::buildRows()
 		if (dotMode) {
 			for (const auto &t : toasts_) {
 				// "started" is already represented by the persistent dot above
-				if (t.positive && t.kind != OverlayKind::Mute)
+				if (t.positive && t.kind != OverlayKind::Mute && t.kind != OverlayKind::ReplaySaved)
 					continue;
-				row.dots.push_back({colorFor(t.kind), !t.positive, false});
+				// a saved replay gets a green dot with a halo so it stands out from the "buffer active" dot
+				row.dots.push_back({colorFor(t.kind), !t.positive, t.kind == OverlayKind::ReplaySaved});
 			}
 		}
 		if (!row.dots.empty()) {
