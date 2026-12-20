@@ -17,7 +17,7 @@ Remove-Item "$tpl\src\plugin-main.c" -ErrorAction SilentlyContinue
 $cm = Join-Path $tpl 'CMakeLists.txt'
 $text = [IO.File]::ReadAllText($cm)
 if ($text -notmatch 'src/plugin-main\.c') { throw 'Template CMakeLists.txt changed: add src/*.cpp to target_sources manually.' }
-$text = $text -replace 'src/plugin-main\.c', 'src/plugin-main.cpp src/overlay.cpp src/settings.cpp'
+$text = $text -replace 'src/plugin-main\.c', 'src/plugin-main.cpp src/overlay.cpp src/settings.cpp src/sound.cpp'
 [IO.File]::WriteAllText($cm, $text, $utf8)
 
 $bs = Join-Path $tpl 'buildspec.json'
