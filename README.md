@@ -14,8 +14,8 @@ or u can download from "branches" from main repo, sorry in advance.
 How to install:
 - Download and extract from releases
 - Close OBS program if it is opened
-- Open "OBS Indicators Overlay V1"
-- Copy "obs-plugins" folder and paste it in "C:\Program Files\obs-studio" folder (replace if you installed any previous version) and u can find the plugin in Tools tab inside OBS studio Menu bar. (Ref. Screenshot 1)
+- Open "OBS Indicators Overlay V1" folder
+- Copy "obs-plugins" folder and paste it in "C:\Program Files\obs-studio" folder (replace if you installed any previous version) and you can find the plugin in Tools tab inside OBS studio Menu bar. (Ref. Screenshot 1)
 
 Extra Non-Important Notes:
 
