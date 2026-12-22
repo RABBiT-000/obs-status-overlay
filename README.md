@@ -3,8 +3,8 @@
 +Present version consists of following notifications :
 - Stream Started/Stopped
 - Recording Started/Stopped
-- Reply Buffer Started/Stopped
-- Reply Buffer Saved
+- Replay Buffer Started/Stopped
+- Replay Buffer Saved
 - Microphone Muted/Unmuted
 +Additionally you can customize sounds for all the above notifications separately.
 
