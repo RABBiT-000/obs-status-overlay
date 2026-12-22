@@ -19,7 +19,7 @@ How to install:
 
 Extra Non-Important Notes:
 
-I've ditched telemetry bloated "Nvidia Instant Reply" and all that GeForce Experience crap long ago and moved to OBS but being used to convenience of Nvidia's in-game overlay and indications for soo long i miss that part for past couple of years but now with the help of Claude Code i have made this plugin.
+I've ditched telemetry bloated "Nvidia Instant Reply" and all that GeForce Experience bs long ago and moved to OBS but being used to convenience of Nvidia's in-game overlay and indications for soo long i miss that part for past couple of years but now with the help of Claude Code i have made this plugin.
 I've no experience in writing programs and very little UI designing skill, First version so Test it Use it and Give feedback.
 Also give additional not so complicated ideas to add to this and i want to keep this plugin simple/less bloated, Thankyou.
 
